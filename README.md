@@ -6,4 +6,4 @@ Material de apoio da disciplina **Controle de Processos (TEQ 00102)** — Univer
 
 | Capítulo | Notebook |
 |---|---|
-| 1. Introdução a Sistemas de Controle | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/LizandroCloud/Controle/blob/main/notebooks/cap01_introducao_sistemas_de_controle.ipynb) |
+| 1. Incentivos para o controle de processos químicos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/LizandroCloud/Controle/blob/main/notebooks/cap01_introducao_sistemas_de_controle.ipynb) |
