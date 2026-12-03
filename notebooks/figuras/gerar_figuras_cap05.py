@@ -253,29 +253,62 @@ def fig_4_10():
 
 
 def fig_4_11():
-    fig, axs = plt.subplots(1, 2, figsize=(8.8, 3.8))
+    fig, axs = plt.subplots(2, 2, figsize=(10, 9))
+    axs = axs.ravel()
     for a in axs:
-        a.set_aspect("equal"); a.axis("off"); a.set_xlim(-1.8, 4.6); a.set_ylim(-0.4, 4.6)
+        a.set_aspect("equal"); a.axis("off"); a.set_xlim(-1.8, 5.8); a.set_ylim(-1.5, 4.9)
 
-    def tray(ax, y, left):
-        x1, x2 = (0, 2.4) if left else (.6, 3.0)
-        ax.plot([x1, x2], [y, y], color=INK, lw=1.6)
-        dx = x2 if left else x1
-        ax.plot([dx, dx], [y, y - .6 if left else y + .6], color=INK, lw=1.2)
-    for k, (ax, title) in enumerate(((axs[0], "prato genérico $i$"), (axs[1], "prato de alimentação $f$"))):
-        ax.plot([0, 0], [0, 4.2], color=INK, lw=LW); ax.plot([3, 3], [0, 4.2], color=INK, lw=LW)
-        ax.plot([0, 2.4], [3.4, 3.4], color=INK, lw=1.6); ax.plot([2.4, 2.4], [3.4, 2.9], color=INK, lw=1.2)
+    def prato(ax, s, wall=(0, 4.2)):
+        """Prato com acúmulo M_s em y = 1.8 e o prato de cima em y = 3.4."""
+        ax.plot([0, 0], wall, color=INK, lw=LW); ax.plot([3, 3], wall, color=INK, lw=LW)
         ax.plot([.6, 3.0], [1.8, 1.8], color=INK, lw=1.6); ax.plot([.6, .6], [1.8, 1.3], color=INK, lw=1.2)
         ax.add_patch(Rectangle((.6, 1.8), 2.4, .35, fc=WATER, ec="none", zorder=0))
-        s = "i" if k == 0 else "f"
-        arrow(ax, (2.7, 3.9), (2.7, 2.6)); label(ax, 3.15, 3.3, f"$L_{{{s}+1}}$", fontsize=9)
         arrow(ax, (1.6, 2.2), (1.6, 3.3)); label(ax, 1.75, 2.75, f"$V_{{{s}}},\\ y_{{{s}}}$", fontsize=9)
         arrow(ax, (.3, 1.7), (.3, .4)); label(ax, .4, .8, f"$L_{{{s}}},\\ x_{{{s}}}$", fontsize=9)
-        arrow(ax, (1.6, .2), (1.6, 1.7)); label(ax, 1.75, .7, f"$V_{{{s}-1}}$", fontsize=9)
         label(ax, 1.9, 2.0, f"$M_{{{s}}}$", fontsize=9, ha="center", va="center", color=BLUE)
-        if k == 1:
+
+    # (a) prato de alimentação e (d) prato genérico
+    for ax, s, title in ((axs[0], "f", "(a) prato de alimentação $f$"), (axs[3], "i", "(d) prato genérico $i$")):
+        prato(ax, s)
+        ax.plot([0, 2.4], [3.4, 3.4], color=INK, lw=1.6); ax.plot([2.4, 2.4], [3.4, 2.9], color=INK, lw=1.2)
+        arrow(ax, (2.7, 3.9), (2.7, 2.6)); label(ax, 3.15, 3.3, f"$L_{{{s}+1}}$", fontsize=9)
+        arrow(ax, (1.6, .2), (1.6, 1.7)); label(ax, 1.75, .7, f"$V_{{{s}-1}}$", fontsize=9)
+        if s == "f":
             arrow(ax, (-1.7, 2.3), (0, 2.3)); label(ax, -1.7, 2.45, "$F_f,\\ c_f$", fontsize=9, va="bottom")
         ax.set_title(title, fontsize=10)
+
+    # (b) prato do topo N, condensador e tambor de refluxo
+    ax = axs[1]
+    prato(ax, "N", wall=(0, 3.6))
+    ax.plot([0, 3], [3.6, 3.6], color=INK, lw=LW)
+    arrow(ax, (1.6, .2), (1.6, 1.7)); label(ax, 1.75, .7, "$V_{N-1}$", fontsize=9)
+    line(ax, [(1.6, 3.6), (1.6, 4.4), (4.8, 4.4), (4.8, 3.65)])
+    hx(ax, 3.4, 4.4, r=.28); label(ax, 3.4, 4.8, "condensador", fontsize=8, ha="center")
+    ax.add_patch(FancyBboxPatch((4.15, 3.0), 1.3, .6, boxstyle="round,pad=0,rounding_size=.3",
+                                fc=WATER, ec=INK, lw=1.5, zorder=4))
+    label(ax, 4.8, 3.3, "$M_{RD},\\ x_D$", fontsize=9, ha="center", va="center", zorder=5)
+    line(ax, [(4.8, 3.0), (4.8, 2.4), (3.0, 2.4)]); label(ax, 3.7, 2.5, "$F_R$", fontsize=9)
+    line(ax, [(4.8, 2.4), (4.8, 1.0), (5.7, 1.0)]); label(ax, 5.7, 1.1, "$F_D,\\ x_D$", fontsize=9, ha="right", va="bottom")
+    ax.set_title("(b) prato do topo $N$ e tambor de refluxo", fontsize=10)
+
+    # (c) prato 1, base da coluna e refervedor
+    ax = axs[2]
+    ax.plot([0, 0], [0, 4.6], color=INK, lw=LW); ax.plot([3, 3], [0, 4.6], color=INK, lw=LW)
+    ax.plot([0, 3], [0, 0], color=INK, lw=LW)
+    ax.plot([.6, 3.0], [2.8, 2.8], color=INK, lw=1.6); ax.plot([.6, .6], [2.8, 2.3], color=INK, lw=1.2)
+    ax.add_patch(Rectangle((.6, 2.8), 2.4, .35, fc=WATER, ec="none", zorder=0))
+    label(ax, 1.9, 3.0, "$M_1$", fontsize=9, ha="center", va="center", color=BLUE)
+    arrow(ax, (2.7, 4.5), (2.7, 3.3)); label(ax, 3.15, 4.0, "$L_2$", fontsize=9)
+    arrow(ax, (1.6, 3.25), (1.6, 4.4)); label(ax, 1.75, 3.8, "$V_1,\\ y_1$", fontsize=9)
+    arrow(ax, (.3, 2.7), (.3, 1.2)); label(ax, .4, 1.9, "$L_1,\\ x_1$", fontsize=9)
+    arrow(ax, (1.6, 1.3), (1.6, 2.7)); label(ax, 1.75, 1.9, "$V,\\ y_B$", fontsize=9)
+    ax.add_patch(Rectangle((0, 0), 3, 1.0, fc=WATER, ec="none", zorder=0))
+    label(ax, 1.5, .5, "$M_B,\\ x_B$", fontsize=9, ha="center", va="center", color=BLUE)
+    line(ax, [(2.2, 0), (2.2, -.7), (4.3, -.7), (4.3, 1.2), (3.0, 1.2)])
+    hx(ax, 4.3, .25, r=.28); label(ax, 4.7, .25, "refervedor", fontsize=8, va="center")
+    label(ax, 3.6, 1.3, "$V$", fontsize=9)
+    line(ax, [(.9, 0), (.9, -1.3)]); label(ax, 1.05, -1.2, "$F_B,\\ x_B$", fontsize=9)
+    ax.set_title("(c) prato 1, base da coluna e refervedor", fontsize=10)
     fig.tight_layout()
     save(fig, "cap05_fig4_11_pratos")
 
@@ -300,6 +333,54 @@ def fig_4_12():
     save(fig, "cap05_fig4_12_fcc")
 
 
+# ------------------------------------------------------------------ esboços qualitativos (eixos sem escala)
+def _eixos(w=5.2, h=3.6, xl="", yl=""):
+    fig, ax = plt.subplots(figsize=(w, h))
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.set_xlim(0, 10); ax.set_ylim(0, 10)
+    ax.plot(1, 0, ">", color=INK, transform=ax.get_yaxis_transform(), clip_on=False)
+    ax.plot(0, 1, "^", color=INK, transform=ax.get_xaxis_transform(), clip_on=False)
+    ax.set_xlabel(xl, loc="right"); ax.set_ylabel(yl, loc="top")
+    return fig, ax
+
+
+def fig_4_13():
+    fig, ax = _eixos(xl="vazão de carga", yl="temperatura do reator")
+    x = np.linspace(1.2, 9.2, 200)
+    ax.plot(x, 1.6 + 30 / (x + 2.2), color="C0", lw=2.2)
+    label(ax, 3.0, 8.2, "modelo de Lee–Kugelman", fontsize=9, color="C0")
+    # curva em S (multiplicidade de estados estacionários): x(u) = x0 + c u - k u^3, u = T - Tm
+    u = np.linspace(-2.5, 2.6, 300)
+    ax.plot(5.6 + 1.0 * u - 0.32 * u ** 3, 3.6 + 0.9 * u, color="C3", lw=2.2)
+    label(ax, 5.4, 0.4, "modelo de Iscol", fontsize=9, color="C3")
+    save(fig, "cap05_fig4_13_modelos_fcc")
+
+
+def fig_q4_1():
+    fig, ax = _eixos(xl="tempo", yl="concentração de B")
+    t = np.linspace(0, 9.4, 200)
+    for cmax, tau, nome in ((8.6, 2.2, "$T_3$"), (6.0, 2.0, "$T_2$"), (3.2, 1.6, "temperatura $T_1$")):
+        ax.plot(t, cmax * (1 - np.exp(-t / tau)), color=INK, lw=2)
+        label(ax, 9.5 if nome != "temperatura $T_1$" else 6.6, cmax - .1 if nome != "temperatura $T_1$" else cmax - 1.0,
+              nome, fontsize=9, va="center")
+    save(fig, "cap05_figQ4_1")
+
+
+def fig_q4_2():
+    fig, ax = _eixos(xl="tempo", yl="concentração")
+    t = np.linspace(0, 9.4, 300)
+    ax.plot(t, 8.0 * (1 - np.exp(-t / 3.0)), color=INK, lw=2)
+    tb = np.clip(t - 2.6, 0, None)
+    ax.plot(t[t >= 2.6], (7.6 * (1 - np.exp(-tb / 3.4)))[t >= 2.6], color=INK, lw=2)
+    label(ax, 5.2, 7.5, "processo A", fontsize=9)
+    label(ax, 7.4, 4.0, "processo B", fontsize=9)
+    label(ax, 0, -0.7, "$t = 0$", fontsize=9, ha="center", va="top")
+    save(fig, "cap05_figQ4_2")
+
+
 if __name__ == "__main__":
     fig_4_1_2(); fig_4_3(); fig_4_6(); fig_4_7a(); fig_4_8(); fig_4_9(); fig_4_10(); fig_4_11(); fig_4_12()
+    fig_4_13(); fig_q4_1(); fig_q4_2()
     print(sorted(f for f in os.listdir(OUT) if f.startswith("cap05")))
